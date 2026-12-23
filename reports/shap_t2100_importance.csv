@@ -1,0 +1,16 @@
+feature,average_push
+snap_steps_open,1.6606891
+snap_any_open,0.5417467
+snap_ssi_done,0.13288635
+snap_payin_done,0.12729263
+snap_alloc_delay_min,0.07113405
+snap_alloc_done,0.05309197
+calendar_gap_days,0.051251292
+minutes_exec_to_cutoff,0.036869846
+day_trade_count,0.030649142
+snap_min_since_alloc,0.024640603
+notional_vs_client_avg,0.022069588
+ssi_on_file,0.022021495
+exec_minute_of_day,0.021404406
+snap_min_to_payin_cutoff,0.016642276
+client_recent_fail_rate,0.012523592

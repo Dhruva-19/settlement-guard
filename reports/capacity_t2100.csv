@@ -1,0 +1,5 @@
+capacity_percent,reviews_per_day,random_caught,rule_caught,rule_useful,model_caught,model_useful,perfect_caught,perfect_useful,gap_low,gap_high
+5,2.54,0.061,0.25,0.694,0.25,0.693,0.341,0.945,-0.013,0.012
+10,4.58,0.111,0.333,0.512,0.349,0.537,0.571,0.878,-0.01,0.046
+20,8.7,0.21,0.429,0.348,0.474,0.384,0.932,0.754,0.009,0.082
+30,12.92,0.311,0.502,0.273,0.571,0.311,0.997,0.543,0.026,0.114

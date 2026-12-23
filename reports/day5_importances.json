@@ -1,0 +1,26 @@
+{
+  "lightgbm": {
+    "minutes_exec_to_cutoff": 0.1336,
+    "day_trade_count": 0.1244,
+    "exec_minute_of_day": 0.0853,
+    "client_past_trades": 0.0853,
+    "notional_vs_client_avg": 0.0806,
+    "client_age_days": 0.0783,
+    "client_recent_fail_rate": 0.0714,
+    "log_notional": 0.0668,
+    "ssi_on_file": 0.0645,
+    "is_amended": 0.0622
+  },
+  "xgboost": {
+    "ssi_on_file": 0.42719998955726624,
+    "calendar_gap_days": 0.09000000357627869,
+    "minutes_exec_to_cutoff": 0.06639999896287918,
+    "is_amended": 0.048700001090765,
+    "client_past_fail_rate": 0.0333000011742115,
+    "day_load_ratio": 0.030799999833106995,
+    "day_trade_count": 0.030300000682473183,
+    "notional_vs_client_avg": 0.02879999950528145,
+    "client_age_days": 0.026799999177455902,
+    "exec_minute_of_day": 0.026000000536441803
+  }
+}
