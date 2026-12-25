@@ -1,4 +1,4 @@
-# Settlement Guard - packages needed (Days 1 to 6)
+# Settlement Guard - packages needed 
 numpy>=1.26
 pandas>=2.1
 scikit-learn>=1.4
@@ -8,7 +8,5 @@ matplotlib>=3.8
 pytest>=8.0
 shap
 torch
-# added in later days (do NOT install yet):
-# shap          Day 7  explain why a trade is risky
-# torch         Day 8+ LSTM / Transformer
-# streamlit     Day 11 ops dashboard
+streamlit>=1.50
+
