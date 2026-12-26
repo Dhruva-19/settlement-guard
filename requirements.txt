@@ -9,4 +9,4 @@ pytest>=8.0
 shap
 torch
 streamlit>=1.50
-
+pypdf
