@@ -24,7 +24,7 @@ st.caption("Answers come only from the circulars loaded here. It may be out of d
 
 chunks, missing, index = get_index()
 if missing:
-    st.warning("PDF not found: " + ", ".join(missing))
+    st.warning("Problem with PDF: " + ", ".join(missing))
 if not chunks:
     st.error("No text loaded. Put the PDFs in data/circulars, then restart.")
     st.stop()

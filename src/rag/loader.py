@@ -27,7 +27,7 @@ def read_sources(folder=FOLDER):
 
 
 def load_chunks(folder=FOLDER):
-    """Return (chunks, missing_files). Every chunk remembers its source and page."""
+    """Return (chunks, problem_files). Every chunk remembers its source and page."""
     chunks = []
     missing = []
     for source in read_sources(folder):
@@ -35,10 +35,13 @@ def load_chunks(folder=FOLDER):
         if not path.exists():
             missing.append(source["file"])
             continue
+        before = len(chunks)
         for page_number, page in enumerate(PdfReader(path).pages, start=1):
             for piece in split_text(page.extract_text() or ""):
                 chunk = dict(source)
                 chunk["page"] = page_number
                 chunk["text"] = piece
                 chunks.append(chunk)
+        if len(chunks) == before:
+            missing.append(source["file"] + " (no readable text)")
     return chunks, missing
