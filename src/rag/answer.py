@@ -5,7 +5,7 @@ import re
 import urllib.request
 
 URL = "http://localhost:11434/api/generate"
-MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:4b")
 
 
 def make_prompt(question, results):
@@ -27,8 +27,13 @@ def has_valid_citation(answer, how_many):
 
 def write_answer(question, results):
     """Return the model's answer, or None if Ollama is not running."""
-    body = json.dumps({"model": MODEL, "prompt": make_prompt(question, results),
-                       "stream": False, "options": {"temperature": 0}}).encode()
+    body = json.dumps({
+        "model": MODEL,
+        "prompt": make_prompt(question, results),
+        "stream": False,
+        "think": False,
+        "options": {"temperature": 0, "num_ctx": 8192},
+    }).encode()
     request = urllib.request.Request(URL, data=body,
                                      headers={"Content-Type": "application/json"})
     try:
