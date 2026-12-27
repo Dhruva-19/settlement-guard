@@ -8,6 +8,9 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 # Below this keyword score we say "not found". This is our own starting guess.
 MIN_SCORE = 0.08
+# If keywords are weak, the meaning score must reach this. Also a starting guess:
+# check it with scripts/rag_score.py and change it if needed.
+MIN_MEANING = 0.60
 
 EMBED_URL = "http://localhost:11434/api/embed"
 EMBED_MODEL = "nomic-embed-text"
@@ -49,18 +52,35 @@ def full_page(chunks, file, page):
     return " ".join(words)
 
 
-def search(question, chunks, index, top_k=5):
+def meaning_scores(question, vectors):
+    """How close is the question in meaning to each chunk? None if Ollama is off."""
+    if vectors is None:
+        return None
+    query = embed(["search_query: " + question])
+    if query is None:
+        return None
+    return cosine_similarity(query, vectors)[0]
+
+
+def search(question, chunks, index, top_k=5, warnings=None):
+    """Return the best passages. Problems are added to the `warnings` list."""
     vectorizer, matrix, vectors = index
     scores = cosine_similarity(vectorizer.transform([question]), matrix)[0]
-    if scores.max() < MIN_SCORE:
+    meaning = meaning_scores(question, vectors)
+
+    if meaning is None and warnings is not None:
+        warnings.append("Meaning search is OFF, so only keywords were used. "
+                        "Start Ollama and restart the app.")
+
+    keywords_match = scores.max() >= MIN_SCORE
+    meaning_matches = meaning is not None and meaning.max() >= MIN_MEANING
+    if not keywords_match and not meaning_matches:
         return []
 
     keyword_order = [i for i in scores.argsort()[::-1] if scores[i] >= MIN_SCORE]
     meaning_order = []
-    if vectors is not None:
-        query = embed(["search_query: " + question])
-        if query is not None:
-            meaning_order = list(cosine_similarity(query, vectors)[0].argsort()[::-1])
+    if meaning is not None:
+        meaning_order = list(meaning.argsort()[::-1])
 
     # Take one from each list in turn, keeping only one match per page.
     chosen = []

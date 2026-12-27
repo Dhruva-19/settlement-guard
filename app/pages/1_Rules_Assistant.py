@@ -31,7 +31,10 @@ if not chunks:
 
 question = st.text_input("Your question")
 if question:
-    results = search(question, chunks, index)
+    warnings = []
+    results = search(question, chunks, index, warnings=warnings)
+    for text in warnings:
+        st.warning(text)
     if not results:
         st.info("Not found in these documents.")
         st.stop()

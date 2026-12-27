@@ -1,0 +1,15 @@
+id,question,file,pages,must_contain,correct_answer
+q01,What is the pay-in deadline for T+1 settlement?,sebi_mc_ch3_settlement.pdf,4,11:00,By 11:00 AM on T+1 (SEBI). NSE Clearing asks for securities by 10:30 AM.
+q02,By what time must custodians confirm trades on T+1?,sebi_mc_ch3_settlement.pdf,4,07:30|7:30,By 07:30 AM on T+1.
+q03,When are final obligations sent to custodians and members?,sebi_mc_ch3_settlement.pdf,4,09:00|9:00,By 09:00 AM on T+1.
+q04,By what time is the pay-out of funds in T+1 settlement?,sebi_mc_ch3_settlement.pdf,4,01.30|1:30|01:30,By 1:30 PM on T+1.
+q05,By what time is the pay-out of securities in T+1 settlement?,sebi_mc_ch3_settlement.pdf,4|5,03.30|3:30|03:30,By 3:30 PM on T+1.
+q06,Who credits the pay-out of securities directly to the client's account?,sebi_mc_ch3_settlement.pdf,5,clearing corporation,The Clearing Corporation.
+q07,Under T+1 on which day is the auction session for a seller's default?,sebi_mc_ch3_settlement.pdf,6,t+1,By T+1. Its pay-in and pay-out are by T+2.
+q08,How is the close-out price decided?,sebi_mc_ch3_settlement.pdf,8,20%,"Higher of: highest price from that settlement up to auction or close-out, or 20% above the latest closing price on the auction day."
+q09,Up to how long after the pay-in day can an auction be held?,sebi_mc_ch3_settlement.pdf,9,one week,Not beyond one week from the pay-in day.
+q10,What is the penalty for securities lying in the pool account too long?,sebi_mc_ch3_settlement.pdf,36,6 basis,6 basis points (0.06%) per week on the value of the securities.
+q11,By what time must securities be in the settlement pool account on the pay-in day?,nse_securities_settlement.pdf,1,10.30|10:30,By 10:30 AM.
+q12,What is the early pay-in cut-off for securities on October 16 2026?,nse_epi_timing_oct2026.pdf,,07:00|7:00,07:00 PM (that date only).
+q13,What is the pay-in deadline for stock settlement in the United States?,,,,Not found in these documents.
+q14,What is the recipe for chicken biryani?,,,,Not found in these documents.
