@@ -16,7 +16,7 @@ from src.features.snapshot_features import SNAPSHOT_FEATURES
 
 # Each slot is named by its END time, in minutes after midnight of the settlement day.
 # 06:00, 06:30, 07:00 ... 11:00. The first slot also covers the quiet night.
-SLOTS = list(range(6 * 60, 11 * 60 + 1, 30))
+SLOTS = list(range(6 * 60, C.FUNDS_PAYIN_CUTOFF_MIN + 1, 30))
 
 # step -> its deadline (from config.py)
 DEADLINES = {

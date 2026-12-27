@@ -12,7 +12,7 @@ def tiny_open_steps():
                             "snapshot_ts": pd.Timestamp("2025-01-06 21:00"), "settlement_date": DAY}])
     events = pd.DataFrame([
         {"trade_id": "A", "step": "SSI_MATCHED", "actual_ts": pd.Timestamp("2025-01-06 20:00")},
-        {"trade_id": "A", "step": "FUNDS_READY", "actual_ts": DAY + pd.Timedelta(hours=11, minutes=1)},
+        {"trade_id": "A", "step": "FUNDS_READY", "actual_ts": DAY + pd.Timedelta(hours=10, minutes=31)},
     ])
     return S.find_open_steps(trades, events)
 

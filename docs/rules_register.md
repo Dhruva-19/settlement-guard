@@ -19,6 +19,6 @@
 | 11 | Base fail rate about 3% | | Our design, not a real market figure | ASSUMPTION |
 
 ## Notes
-- NSE wants securities in the pool by 10:30; SEBI's outer limit for pay-in is 11:00. We use 10:30 for sellers and 11:00 for buyers.
+- NSE Clearing asks for securities and funds by 10:30 on T+1 (Securities Settlement page, updated 10-Mar-2026; Funds Settlement page, updated 26-Feb-2026). SEBI's schedule shows 11:00 as the outer limit. An older NSE FAQ still shows 11:00. We use 10:30 for both.
 - Pay-out time is NOT used in the fail label. The label only uses pay-in, SSI and custodian deadlines.
 - NSE says F&O-stock trading hours changed on 07-Dec-2026 (closing auction). Normal cash-market hours stay 09:15 to 15:30.

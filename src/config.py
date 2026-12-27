@@ -33,7 +33,7 @@ CUSTODIAN_CONFIRM_CUTOFF_MIN = 7 * 60 + 30     # 07:30 on T+1
 #   So: NSE asks for securities earlier (10:30) than the SEBI outer limit (11:00). NOTE: the 08:00 / 10:00 pay-in seen in
 #   NCL/CMPT/72224 (Jan 2026) is for auction type A on a holiday-compressed day. NOT the normal day.
 SECURITIES_PAYIN_CUTOFF_MIN = 10 * 60 + 30     # 10:30 on T+1 (SELL side must be ready)
-FUNDS_PAYIN_CUTOFF_MIN = 11 * 60               # 11:00 on T+1 (BUY side must be ready)
+FUNDS_PAYIN_CUTOFF_MIN = 10 * 60 + 30         # 10:30 on T+1 (NSE Clearing funds page)              # 11:00 on T+1 (BUY side must be ready)
 # VERIFIED (corrected 19-Dec-2026): final securities pay-out deadline is 15:30, extended from 13:30
 #   by SEBI/HO/MRD/MRD-PoD-2/P/CIR/2024/137 (10-Oct-2024), as stated on the NSE Clearing page.
 #   (The older 13:30 still shows in the older SEBI schedule table.) Day 6: circular listing seen on sebi.gov.in (dated 10-Oct-2024); full text not read line by line.

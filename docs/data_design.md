@@ -6,7 +6,7 @@
 A trade is **failed** if, by its cut-off, any required step is late or never done:
 - custodian confirmation not done by **T+1 07:30** (only for custodial clients), or
 - SSI match not done by **T+1 10:30** (our assumption), or
-- securities (SELL) not ready by **T+1 10:30**, or funds (BUY) not ready by **T+1 11:00**.
+- securities (SELL) not ready by **T+1 10:30**, or funds (BUY) not ready by **T+1 10:30**.
 
 `fail_reason` = main hidden cause: DETAILS_MISMATCH, SSI_MISSING, FUNDS_SHORTAGE, SECURITIES_SHORTAGE, or OPS_DELAY (just slow, no hidden problem). If several causes exist, the order is: mismatch, shortage, SSI, delay.
 

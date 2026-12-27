@@ -53,7 +53,8 @@ with queue_tab:
     left, right = st.columns(2)
     days = sorted(test["settlement_date"].dt.date.unique())
     day = left.selectbox("Settlement day (the day money and shares must move)", days)
-    times = list(range(330, 660, 30))
+    times = list(range(330, 630, 30))
+
     now = right.select_slider("Time now", options=times, format_func=V.clock)
 
     day_trades = test[test["settlement_date"].dt.date == day]
@@ -67,7 +68,7 @@ with queue_tab:
                      column_config={"Model risk": st.column_config.NumberColumn(format="percent")})
         st.caption("Order = model risk ÷ minutes left. Risk was scored at 21:00 the evening before "
                    "and does not update. Deadlines: custodian 07:30, seller's shares 10:30, "
-                   "buyer's money 11:00. The 10:30 limit for delivery details is our assumption.")
+                   "buyer's money 10:30. The 10:30 limit for delivery details is our assumption.")
 
         st.subheader("Why is this trade risky?")
         trade_id = st.selectbox("Trade", queue["Trade"])

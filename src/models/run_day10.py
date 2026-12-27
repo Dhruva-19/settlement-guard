@@ -41,7 +41,7 @@ def main():
     print("\nTEST period, SYNTHETIC data, open trades:", len(scores))
     print("PR-AUC of time-to-failure model:",
           round(average_precision_score(scores["target"], scores["miss_chance"]), 3),
-          "(Day 6 XGBoost: 0.498)")
+          "(Day 6 XGBoost: 0.491)")
 
     # ---- Check 2: is the TIMING right? predicted vs real share still open ----
     merged = curves.merge(steps["test"][["trade_id", "step", "done_minute"]], on=["trade_id", "step"])
@@ -60,7 +60,7 @@ def main():
     print("\nShare of open steps STILL open (predicted / real)")
     table = merged.groupby(["step", "slot_minute"])[["still_open", "really_open"]].mean()
     for (step, slot), row in table.iterrows():
-        if slot in [360, 450, 540, 630, 660]:
+        if slot in [360, 450, 540, 630]:
             print(f"  {step:<20} {clock(slot)}   {row['still_open']:.1%} / {row['really_open']:.1%}")
 
     # ---- Check 3: for trades that really failed, do we name the right FIRST missed deadline? ----

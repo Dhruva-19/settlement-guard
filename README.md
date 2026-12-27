@@ -15,13 +15,13 @@ pip install -r requirements.txt
 
 ## Run everything in order (from the project root)
 ```bash
-python -m src.data_gen.generate_trades      # 1. makes data/raw/trades.csv + trade_events.csv   (60,000 trades, 2.88% fail)
+python -m src.data_gen.generate_trades      # 1. makes data/raw/trades.csv + trade_events.csv   (60,000 trades, 2.92% fail)
 python -m src.features.build_features       # 2. Day 5: client history + date split -> data/processed/model_table.csv
 python -m src.models.train_baseline         # 3. Day 5: random, logistic, LightGBM, XGBoost -> reports/day5_results.csv
 python -m src.models.bootstrap_ci           # 4. Day 5: how much of the score is luck -> reports/day5_bootstrap_ci.csv
 python -m src.features.snapshot_features    # 5. Day 6: photos at 3 times -> data/processed/model_table_*.csv
 python -m src.models.train_snapshot         # 6. Day 6: do photos help? -> reports/day6_results.csv
-python -m pytest -q                         # 19 tests should pass
+python -m pytest -q                         # 52 tests should pass
 ```
 
 ## Folders

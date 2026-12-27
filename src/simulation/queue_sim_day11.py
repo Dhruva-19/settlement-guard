@@ -94,7 +94,7 @@ def minutes_saved(fcfs_catches, other_catches):
     if len(other_catches) >= k:
         other_time = other_catches[k - 1]
     else:
-        other_time = 660
+        other_time = 630
     return fcfs_catches[-1] - other_time
 
 
