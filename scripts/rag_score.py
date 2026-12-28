@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from src.rag.answer import write_answer
 from src.rag.loader import load_chunks
 from src.rag.search import build_index, meaning_scores, search
+from src.rag.answer import cited_numbers, write_answer
 
 
 def has_any(text, options):
@@ -32,7 +33,7 @@ def right_page(result, question):
 
 def cites_right_page(answer, results, question):
     """Does at least one [number] in the answer point to the right page?"""
-    for number in re.findall(r"\[(\d+)\]", answer):
+    for number in cited_numbers(answer):
         position = int(number) - 1
         if 0 <= position < len(results) and right_page(results[position], question):
             return True
@@ -68,7 +69,8 @@ def main():
             search_ok = any(right_page(r, q) for r in results)
             search_passed += search_ok
             answer_ok = (has_any(answer, q["must_contain"])
-                         and cites_right_page(answer, results, q))
+                         and cites_right_page(answer, results, q)
+                         and "not found" not in answer.lower())
             search_mark = "PASS" if search_ok else "FAIL"
         else:  # the right answer is "Not found"
             answer_ok = "not found" in answer.lower()

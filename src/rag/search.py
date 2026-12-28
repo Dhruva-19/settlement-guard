@@ -5,6 +5,7 @@ import urllib.request
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from src.rag import cloud
 
 # Below this keyword score we say "not found". This is our own starting guess.
 MIN_SCORE = 0.08
@@ -18,6 +19,8 @@ EMBED_MODEL = "nomic-embed-text"
 
 def embed(texts):
     """Turn texts into number lists with Ollama. Return None if it is not available."""
+    if cloud.enabled():
+        return cloud.embed(texts)
     vectors = []
     try:
         for start in range(0, len(texts), 32):
@@ -62,7 +65,7 @@ def meaning_scores(question, vectors):
     return cosine_similarity(query, vectors)[0]
 
 
-def search(question, chunks, index, top_k=5, warnings=None):
+def search(question, chunks, index, top_k=7, warnings=None):
     """Return the best passages. Problems are added to the `warnings` list."""
     vectorizer, matrix, vectors = index
     scores = cosine_similarity(vectorizer.transform([question]), matrix)[0]

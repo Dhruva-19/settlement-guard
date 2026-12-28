@@ -40,11 +40,11 @@ st.title("Settlement Guard")
 st.warning("All trades here are SYNTHETIC (made up by code). No real bank or exchange data.")
 
 if not TABLE.exists() or not EVENTS.exists():
-    st.error("Data files are missing. In the project folder run these three, then reload:\n\n"
-             "python -m src.data_gen.generate_trades\n\n"
-             "python -m src.features.build_features\n\n"
-             "python -m src.features.snapshot_features")
-    st.stop()
+    import subprocess
+    with st.spinner("Creating synthetic data (first start only)..."):
+        for module in ["src.data_gen.generate_trades", "src.features.build_features",
+                       "src.features.snapshot_features"]:
+            subprocess.run([sys.executable, "-m", module], cwd=ROOT, check=True)
 
 model, test, open_steps = load()
 queue_tab, sim_tab = st.tabs(["Review queue", "Does the order help?"])
