@@ -9,3 +9,4 @@ data/processed/*
 !data/processed/.gitkeep
 
 data/circulars/*.pdf
+.streamlit/secrets.toml
